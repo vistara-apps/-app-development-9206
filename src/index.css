@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    @apply bg-bg text-text;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply min-h-screen;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary/90;
+  }
+  
+  .btn-secondary {
+    @apply bg-surface text-text-muted hover:bg-surface/80;
+  }
+  
+  .btn-outline {
+    @apply border border-primary text-primary hover:bg-primary hover:text-white;
+  }
+  
+  .btn-ghost {
+    @apply hover:bg-surface hover:text-text;
+  }
+
+  .card {
+    @apply rounded-lg border bg-surface p-6 shadow-card;
+  }
+
+  .input {
+    @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}
+
+/* Game specific styles */
+.game-area {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, 
+    hsl(210, 30%, 15%) 0%, 
+    hsl(210, 40%, 10%) 50%, 
+    hsl(210, 30%, 15%) 100%
+  );
+}
+
+.tile {
+  position: absolute;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.tile:hover {
+  transform: scale(1.05);
+}
+
+.tile.blue {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.tile.purple {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.tile.gold {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.tile.special {
+  background: linear-gradient(135deg, #10b981, #059669);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.tap-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.8) 0%, transparent 70%);
+  pointer-events: none;
+  animation: tapEffect 0.3s ease-out forwards;
+}
+
+@keyframes tapEffect {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .tile {
+    transform: scale(0.9);
+  }
+  
+  .tile:active {
+    transform: scale(0.85);
+  }
+}
